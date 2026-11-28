@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+/* FIXTRACK visual tokens — single source of truth (see design-system/fixtrack/MASTER.md). */
+/* Accent updated to the requested #F26D38 palette; dark text sits on the accent
+   so body copy keeps 4.5:1+ contrast. */
+@theme {
+  --color-canvas: #fbf7f3;
+  --color-surface: rgba(255, 255, 255, 0.68);
+  --color-ink: #201408;
+  --color-muted: #6b5b50;
+  --color-line: rgba(255, 255, 255, 0.82);
+  --color-input-border: #9e8b7b;
+
+  --color-brand: #f26d38;
+  --color-brand-soft: #fff0e8;
+  --color-brand-strong: #b84113;
+
+  --color-amber: #8a5a12;
+  --color-amber-soft: #fff4dd;
+  --color-danger: #b23a34;
+  --color-danger-soft: #fdeceb;
+  --color-focus: #201408;
+
+  /* Aliases consumed by the 21st.dev contribution skyline. */
+  --color-background: #ffffff;
+  --color-foreground: #201408;
+  --color-border: #e8dbd0;
+
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --radius-card: 14px;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-canvas);
+    background-image:
+      radial-gradient(ellipse at 12% 8%, rgba(255, 204, 170, 0.48), transparent 36%),
+      radial-gradient(ellipse at 88% 16%, rgba(242, 109, 56, 0.12), transparent 32%),
+      linear-gradient(135deg, #fbf7f3 0%, #f6ebe2 52%, #f3e7dd 100%);
+    background-attachment: fixed;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  dialog::backdrop {
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background-color: rgba(255, 255, 255, 0.66);
+    border-color: rgba(255, 255, 255, 0.82);
+    box-shadow:
+      0 12px 32px rgba(77, 43, 24, 0.07),
+      inset 0 1px 0 rgba(255, 255, 255, 0.78);
+    -webkit-backdrop-filter: blur(16px) saturate(1.25);
+    backdrop-filter: blur(16px) saturate(1.25);
+  }
+
+  .glass-surface {
+    position: relative;
+    isolation: isolate;
+    border: 1px solid rgba(255, 255, 255, 0.64);
+    border-radius: var(--glass-surface-radius, 30px);
+    background: color-mix(in srgb, #fff var(--glass-surface-fill, 28%), transparent);
+    color: var(--color-ink);
+    box-shadow:
+      0 18px 48px rgba(68, 43, 19, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    -webkit-backdrop-filter:
+      blur(var(--glass-surface-blur, 16px)) saturate(var(--glass-surface-saturation, 1.15));
+    backdrop-filter:
+      blur(var(--glass-surface-blur, 16px)) saturate(var(--glass-surface-saturation, 1.15));
+  }
+
+  .glass-surface::before {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: inherit;
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.34), transparent 38% 64%, rgba(255, 255, 255, 0.12));
+    content: "";
+    pointer-events: none;
+  }
+
+  .glass-surface__content {
+    position: relative;
+    z-index: 1;
+    color: inherit;
+  }
+}
+
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .glass-panel,
+  .glass-surface {
+    background-color: rgba(255, 255, 255, 0.94);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
