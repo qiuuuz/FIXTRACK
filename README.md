@@ -1,4 +1,4 @@
-# FIXTRACK — Public Facility Portal
+# FIXTRACK — Public Facility Portal (HACKATHON PROJECT)
 
 FIXTRACK is a public-facility reporting portal: **residents submit reports → government staff review them and set priorities → status and follow-up actions are tracked**.
 
