@@ -1,4 +1,3 @@
-import { ClipboardList } from "lucide-react";
 import type { ReactNode } from "react";
 import GradientASCII from "@/components/GradientASCII";
 import { GlassSurface } from "@/components/GlassSurface";
@@ -45,13 +44,11 @@ export function AppShell({ variant = "default", headerSlot, navSlot, children }:
         <header className="glass-panel border-b border-line bg-surface">
           <div className="mx-auto flex min-h-16 max-w-7xl flex-nowrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
             <div className="flex min-w-0 shrink-0 items-center gap-3">
-              <div className="grid size-10 shrink-0 place-items-center rounded-[13px] bg-brand text-ink shadow-sm shadow-brand/20" aria-hidden="true">
-                <ClipboardList size={20} strokeWidth={2} />
-              </div>
-              <div className="min-w-0">
-                <p className="text-base font-bold tracking-tight">FIXTRACK</p>
-                <p className="hidden text-[11px] font-semibold uppercase tracking-[0.14em] text-muted sm:block">Penanganan fasilitas</p>
-              </div>
+              <img
+                src="/assets/fixtrack-logo.png"
+                alt="FIXTRACK"
+                className="h-11 w-auto max-w-[190px] object-contain"
+              />
             </div>
             <div className="ml-auto flex shrink-0 items-center">{headerSlot}</div>
           </div>

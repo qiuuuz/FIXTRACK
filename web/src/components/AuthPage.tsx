@@ -1,4 +1,4 @@
-import { ArrowLeft, ClipboardList } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { AppShell } from "@/components/AppShell";
 import { api, ApiError, setCsrfToken } from "@/lib/api";
@@ -64,9 +64,12 @@ export function AuthPage({ mode, onAuthenticated }: AuthPageProps) {
           aria-labelledby="auth-heading"
         >
           <div className="flex items-center gap-3">
-            <span className="grid size-11 place-items-center rounded-xl bg-brand text-ink">
-              <ClipboardList size={20} aria-hidden="true" />
-            </span>
+            <img
+              src="/assets/fixtrack-logo.png"
+              alt=""
+              aria-hidden="true"
+              className="h-10 w-auto max-w-[104px] object-contain"
+            />
             <div>
               <h2 id="auth-heading" className="text-lg font-bold">
                 {isRegister ? "Registrasi warga" : "Masuk"}
